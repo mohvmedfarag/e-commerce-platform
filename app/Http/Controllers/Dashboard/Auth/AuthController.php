@@ -12,27 +12,38 @@ use Illuminate\Routing\Controllers\HasMiddleware;
 class AuthController extends Controller implements HasMiddleware
 {
     private $authService;
+
     public function __construct(AuthService $authService){
         $this->authService = $authService;
     }
+
     public static function middleware(){
         return [
             new Middleware(middleware: 'guest:admin', except:['logout']),
         ];
     }
+
     public function showLoginForm(){
         return view('dashboard.auth.login');
     }
-    public function login(CreateAdminRequest $request){
+
+    public function login(CreateAdminRequest $request)
+    {
         $credentials = $request->only(['email', 'password']);
-        if ($this->authService->login($credentials, 'admin', $request->remember)) {
+
+        $remember = $request->has('remember'); // true if checked false if not checked
+
+        if ($this->authService->login($credentials, 'admin', $remember))
+        {
             return redirect()->route('dashboard.welcome');
-        }else{
+        }else
+        {
             return redirect()->back()->withErrors(['email'=> __('auth.not_match')]);
         }
     }
 
-    public function logout(){
+    public function logout()
+    {
         $this->authService->logout('admin');
         return redirect()->route('dashboard.login');
     }

@@ -4,6 +4,7 @@ use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\Dashboard\Auth\AuthController;
 use App\Http\Controllers\Dashboard\Auth\ForgetPasswordController;
 use App\Http\Controllers\Dashboard\Auth\ResetPasswordController;
+use App\Http\Controllers\Dashboard\RoleController;
 use App\Http\Controllers\Dashboard\WelcomeController;
 use Mcamara\LaravelLocalization\Facades\LaravelLocalization;
 
@@ -43,6 +44,8 @@ Route::group(
             ################ Welcome Routes #################
             Route::get('welcome', [WelcomeController::class, 'index'])->name('welcome');
 
+             ################ Roles Routes #################
+            Route::resource('roles', RoleController::class);
         });
     }
 );

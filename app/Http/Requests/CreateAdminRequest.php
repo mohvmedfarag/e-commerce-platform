@@ -25,7 +25,6 @@ class CreateAdminRequest extends FormRequest
             'email' =>['required', 'email', 'exists:admins,email'],
             'password' =>['required' ,'string', 'min:6'],
             'g-recaptcha-response' => 'required|captcha'
-
         ];
     }
 }

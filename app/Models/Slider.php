@@ -8,3 +8,4 @@ class Slider extends Model
 {
     //
 }
+         

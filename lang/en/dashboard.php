@@ -90,5 +90,7 @@ return [
     'settings'=>'Settings ',
     'shipping'=>'Shipping ',
     'roles'=>'Roles&Permissions',
+    'role_ar'=>'Role Arabic',
+    'role_en'=>'Role English',
 
 ];
