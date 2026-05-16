@@ -22,9 +22,9 @@
                     </div>
                 </div>
             </div>
-           
+
         </div>
-        
+
         <div class="col-md-12">
             <div class="card">
                 <div class="card-header">
@@ -74,7 +74,7 @@
                                    @if (Config::get('app.locale') == 'ar')
                                    @foreach (config('permissions_ar') as $key=>$value)
                                    <div class="col-md-3">
-                                       <input value="{{$key}}" type="checkbox" name="permissions[]" @checked(in_array($key, $role->permission))  class="checkbox">
+                                       <input value="{{$key}}" type="checkbox" name="permissions[]" @checked(in_array($key, $role->permissions))  class="checkbox">
                                        <label>{{$value}}</label>
                                    </div>
                                    @endforeach
@@ -84,7 +84,7 @@
                                    @else
                                    @foreach (config('permissions_en') as $key=>$value)
                                    <div class="col-md-3">
-                                       <input value="{{$key}}" type="checkbox" name="permissions[]" @checked(in_array($key, $role->permission)) class="checkbox">
+                                       <input value="{{$key}}" type="checkbox" name="permissions[]" @checked(in_array($key, $role->permissions)) class="checkbox">
                                        <label>{{$value}}</label>
                                    </div>
                                    @endforeach

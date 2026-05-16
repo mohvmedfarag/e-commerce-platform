@@ -17,6 +17,8 @@ return new class extends Migration
             $table->string('email')->unique();
             $table->string('password');
             $table->foreignId('role_id')->nullable()->constrained('roles')->onDelete('cascade');
+            $table->boolean('status')->default(true);
+            $table->string('profile_photo')->nullable();
             $table->rememberToken();
             $table->timestamps();
         });

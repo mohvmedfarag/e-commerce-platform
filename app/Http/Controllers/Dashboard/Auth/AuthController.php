@@ -6,21 +6,14 @@ use App\Services\Auth\AuthService;
 use App\Http\Controllers\Controller;
 use Illuminate\Support\Facades\Auth;
 use App\Http\Requests\CreateAdminRequest;
-use Illuminate\Routing\Controllers\Middleware;
-use Illuminate\Routing\Controllers\HasMiddleware;
 
-class AuthController extends Controller implements HasMiddleware
+class AuthController extends Controller
 {
     private $authService;
 
     public function __construct(AuthService $authService){
         $this->authService = $authService;
-    }
-
-    public static function middleware(){
-        return [
-            new Middleware(middleware: 'guest:admin', except:['logout']),
-        ];
+        $this->middleware('guest:admin')->except('logout');
     }
 
     public function showLoginForm(){

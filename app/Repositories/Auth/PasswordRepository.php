@@ -24,7 +24,7 @@ class PasswordRepository
     public function resetPassword($email, $password){
         $admin = self::getAdminByEmail($email);
 
-        $admin = $admin->update([
+        $admin->update([
             'password' => bcrypt($password),
         ]);
 

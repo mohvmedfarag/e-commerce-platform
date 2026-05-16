@@ -26,15 +26,16 @@ class RoleService
 
     public function getRole($id){
         return $this->roleRepository->getRole($id);
-        
+
     }
+    
     public function updateRole($request ,$id){
         $role = $this->roleRepository->getRole($id);
 
         if (!$role) {
             return false;
         }
-            
+
         return $this->roleRepository->updateRole($request, $role);
     }
 }

@@ -38,9 +38,9 @@ Route::group(
                 Route::post('reset', 'resetPassword')->name('reset.post');
             });
         });
-        
 
         Route::group(['middleware' => 'auth:admin'], function () {
+
             ################ Welcome Routes #################
             Route::get('welcome', [WelcomeController::class, 'index'])->name('welcome');
 

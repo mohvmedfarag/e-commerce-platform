@@ -22,8 +22,9 @@ class RoleRequest extends FormRequest
      */
     public function rules(): array
     {
+        $id = $this->route('role');
         return [
-            'role.*' => ['required', 'string', UniqueTranslationRule::for('roles', 'role')],
+            'role.*' => ['required', 'string', UniqueTranslationRule::for('roles', 'role')->ignore($id)],
             'permissions' => ['required', 'array', 'min:1'],
         ];
     }

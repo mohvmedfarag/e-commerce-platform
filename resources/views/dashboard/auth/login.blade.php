@@ -35,7 +35,7 @@
                                                     @error('email')
                                                         <strong class="text-danger">{{$message}}</strong>
                                                     @enderror
-                                                    
+
                                                 <div class="form-control-position">
                                                     <i class="ft-user"></i>
                                                 </div>
@@ -56,7 +56,7 @@
                                             <fieldset class="form-group position-relative has-icon-left">
                                                 <div style="display: flex; justify-content:center;">
                                                     {!! NoCaptcha::display() !!}
-                                                    
+
                                                 </div>
                                                 @error('g-recaptcha-response')
                                                         <strong class="text-danger">{{$message}}</strong>
@@ -79,12 +79,6 @@
                                         </form>
                                     </div>
                                 </div>
-                                {{-- <div class="card-footer border-0">
-                  <p class="card-subtitle line-on-side text-muted text-center font-small-3 mx-2 my-1">
-                    <span>New to Modern ?</span>
-                  </p>
-                  <a href="register-advanced.html" class="btn btn-info btn-block btn-lg mt-3"><i class="ft-user"></i> Register</a>
-                </div> --}}
                             </div>
                         </div>
                     </div>

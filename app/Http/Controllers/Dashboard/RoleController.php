@@ -13,8 +13,10 @@ class RoleController extends Controller
     protected $roleService;
 
     public function __construct(RoleService $roleService){
+        $this->middleware('can:roles');
         $this->roleService = $roleService;
     }
+
     /**
      * Display a listing of the resource.
      */
@@ -75,14 +77,15 @@ class RoleController extends Controller
             return redirect()->back()->with('error', __('dashboard.error_msg'));
         }
 
-        return view('dashboard.roles.index')->with('success', __('dashboard.success_msg'));
+        return redirect()->back()->with('success', __('dashboard.success_msg'));
     }
 
     /**
      * Remove the specified resource from storage.
      */
-    public function destroy(string $id)
+    public function destroy(Role $role)
     {
-        //
+        $role->delete();
+        return redirect()->back()->with('success', __('dashboard.success_msg'));
     }
 }

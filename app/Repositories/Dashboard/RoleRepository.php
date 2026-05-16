@@ -13,7 +13,7 @@ class RoleRepository
                     'en' => $request->role['en'],
                     'ar' => $request->role['ar'],
                 ],
-                'permission' => json_encode($request->permissions),
+                'permissions' => json_encode($request->permissions),
 
             ]
         );
@@ -21,7 +21,7 @@ class RoleRepository
     }
 
     public function getRoles(){
-        $roles = Role::select('id' ,'role', 'permission')->get();
+        $roles = Role::select('id' ,'role', 'permissions')->get();
         return $roles;
     }
 
@@ -31,10 +31,10 @@ class RoleRepository
     }
 
     public function updateRole($request,$role){
-        
-        $role = $role->update([
+
+        $role->update([
             'role' => $request->role,
-            'permission' => json_encode($request->permission),
+            'permissions' => json_encode($request->permissions),
         ]);
 
         return $role;

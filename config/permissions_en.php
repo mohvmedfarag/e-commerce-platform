@@ -25,4 +25,5 @@ return [
     'socials' => 'Manage Socials',
     'settings' => 'Manage Settings',
     'menus' => 'Manage Menus',
+    'admins' => 'Manage Admins'
 ];

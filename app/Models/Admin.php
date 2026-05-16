@@ -43,4 +43,22 @@ class Admin extends Authenticatable implements MustVerifyEmail
             'password' => 'hashed',
         ];
     }
+
+    public function role(){
+        return $this->belongsTo(Role::class, 'role_id', 'id');
+    }
+
+    public function hasAccess($configPermission){
+        $role = $this->role;
+
+        if(!$role){
+            return false;
+        }
+
+        foreach ($role->permissions as $permission) {
+            if($configPermission == $permission ?? false){
+                return true;
+            }
+        }
+    }
 }

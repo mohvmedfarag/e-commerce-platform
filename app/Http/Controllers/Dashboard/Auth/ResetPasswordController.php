@@ -2,11 +2,9 @@
 
 namespace App\Http\Controllers\Dashboard\Auth;
 
-use App\Models\Admin;
-use Illuminate\Http\Request;
 use App\Http\Controllers\Controller;
-use App\Services\Auth\PasswordService;
 use App\Http\Requests\ResetPasswordRequest;
+use App\Services\Auth\PasswordService;
 
 class ResetPasswordController extends Controller
 {
@@ -14,18 +12,28 @@ class ResetPasswordController extends Controller
 
     public function __construct(PasswordService $passwordService)
     {
-    
+
         $this->passwordService = $passwordService;
     }
-    public function showResetForm($email){
+
+    public function showResetForm($email)
+    {
         return view('dashboard.auth.password.reset', ['email' => $email]);
     }
 
-    public function resetPassword(ResetPasswordRequest $request){
-        $admin = $this->passwordService->resetPassword($request->email, $request->password);
-        if (!$admin) {
+    public function resetPassword(ResetPasswordRequest $request)
+    {
+        if (! session('otp_verified')) {
+            abort(403);
+        }
+        // return [$request->all(), session()->all()];
+        $email = session('email');
+        $admin = $this->passwordService->resetPassword($email, $request->password);
+        if (! $admin) {
             return redirect()->back()->with(['error' => 'try again later!']);
         }
+
+        session()->forget(['email', 'otp_verified']);
 
         return redirect()->route('dashboard.login')->with('success', 'your password updated successfully');
     }

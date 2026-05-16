@@ -38,10 +38,15 @@ class ForgetPasswordController extends Controller
 
     public function verifyOtp(ForgetPasswordRequest $request){
         $data = $request->only('email', 'code');
-        
+
         if (!$this->passwordService->verifyOtp($data)){
             return view('dashboard.auth.password.confirm', ['email' => $request->email])->with('error', 'otp is invalid');
         }
+
+        session([
+            'email' => $request->email,
+            'otp_verified' => true,
+        ]);
 
         return redirect()->route('dashboard.password.reset', ['email' => $request->email]);
     }

@@ -10,9 +10,17 @@ class Role extends Model
     use HasTranslations;
 
     public $translatable = ['role'];
-    protected $guarded = [];
 
-    public function getPermissionAttribute($value){
+    protected $fillable = [
+        'role',
+        'permissions'
+    ];
+
+    public function getPermissionsAttribute($value){
         return json_decode($value);
+    }
+
+    public function admins(){
+        return $this->hasMany(Admin::class, 'role_id', 'id');
     }
 }
