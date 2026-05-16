@@ -1,5 +1,6 @@
 <?php
 
+use App\Http\Controllers\Dashboard\AdminController;
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\Dashboard\Auth\AuthController;
 use App\Http\Controllers\Dashboard\Auth\ForgetPasswordController;
@@ -46,6 +47,10 @@ Route::group(
 
              ################ Roles Routes #################
             Route::resource('roles', RoleController::class);
+
+            ################ Admin Routes #################
+            Route::resource('admins', AdminController::class);
+            Route::post('admins/{admin}/change-status', [AdminController::class, 'changeStatus'])->name('admins.status');
         });
     }
 );

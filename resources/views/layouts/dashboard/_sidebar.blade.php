@@ -20,6 +20,30 @@
                 $currentLocale = LaravelLocalization::getCurrentLocale();
             @endphp
 
+            @can('admins')
+                @if ($currentLocale == 'en')
+                    <li class="nav-item"><a href="#"><i class="la la-television"></i><span class="menu-title"
+                                data-i18n="nav.templates.main">Admins</span></a>
+                        <ul class="menu-content">
+                            <li><a class="menu-item" href="{{ route('dashboard.admins.index') }}"
+                                    data-i18n="nav.templates.vert.main">Admins</a></li>
+                            <li><a class="menu-item" href="{{ route('dashboard.admins.create') }}"
+                                    data-i18n="nav.templates.horz.main">Create Admin</a></li>
+                        </ul>
+                    </li>
+                @else
+                    <li class="nav-item"><a href="#"><i class="la la-television"></i><span class="menu-title"
+                                data-i18n="nav.templates.main">المسؤولين</span></a>
+                        <ul class="menu-content">
+                            <li><a class="menu-item" href="{{ route('dashboard.admins.index') }}"
+                                    data-i18n="nav.templates.vert.main">المسؤولين</a></li>
+                            <li><a class="menu-item" href="{{ route('dashboard.admins.create') }}"
+                                    data-i18n="nav.templates.horz.main">انشاء مسؤول</a></li>
+                        </ul>
+                    </li>
+                @endif
+            @endcan
+
             @can('roles')
                 @if ($currentLocale == 'en')
                     <li class=" nav-item"><a href="#"><i class="la la-television"></i><span class="menu-title"

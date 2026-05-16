@@ -19,7 +19,15 @@ class Admin extends Authenticatable implements MustVerifyEmail
      *
      * @var array<int, string>
      */
-    protected $guarded = [];
+    protected $fillable = [
+        'name',
+        'email',
+        'password',
+        'status',
+        'role_id',
+        'profile_photo',
+        'remember_token'
+    ];
 
     /**
      * The attributes that should be hidden for serialization.
