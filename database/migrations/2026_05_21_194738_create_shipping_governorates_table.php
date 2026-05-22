@@ -13,8 +13,8 @@ return new class extends Migration
     {
         Schema::create('shipping_governorates', function (Blueprint $table) {
             $table->id();
-            $table->decimal('price', 8, 2);
             $table->foreignId('governorate_id')->constrained('governorates')->cascadeOnDelete();
+            $table->decimal('shipping_cost', 8, 2);
             $table->timestamps();
         });
     }

@@ -5,12 +5,9 @@
                         data-i18n="nav.dash.main">Dashboard</span><span
                         class="badge badge badge-info badge-pill float-right mr-2">3</span></a>
                 <ul class="menu-content">
-                    <li class="active"><a class="menu-item" href="dashboard-ecommerce.html"
-                            data-i18n="nav.dash.ecommerce">eCommerce</a>
-                    </li>
-                    <li><a class="menu-item" href="dashboard-crypto.html" data-i18n="nav.dash.crypto">Crypto</a>
-                    </li>
-                    <li><a class="menu-item" href="dashboard-sales.html" data-i18n="nav.dash.sales">Sales</a>
+                    <li class="{{ request()->routeIs('dashboard.welcome') ? 'active' : '' }}">
+                        <a class="menu-item" href="{{ route('dashboard.welcome') }}"
+                            data-i18n="nav.dash.ecommerce">Statistics</a>
                     </li>
                 </ul>
             </li>
@@ -22,20 +19,26 @@
 
             @can('admins')
                 @if ($currentLocale == 'en')
-                    <li class="nav-item"><a href="#"><i class="la la-television"></i><span class="menu-title"
+                    <li class="nav-item"><a href="#"><i class="la la-user-secret"></i><span class="menu-title"
                                 data-i18n="nav.templates.main">Admins</span></a>
                         <ul class="menu-content">
-                            <li><a class="menu-item" href="{{ route('dashboard.admins.index') }}"
-                                    data-i18n="nav.templates.vert.main">Admins</a></li>
-                            <li><a class="menu-item" href="{{ route('dashboard.admins.create') }}"
-                                    data-i18n="nav.templates.horz.main">Create Admin</a></li>
+                            <li class="{{ request()->routeIs('dashboard.admins.*') ? 'active' : '' }}">
+                                <a class="menu-item"
+                                   href="{{ route('dashboard.admins.index') }}"
+                                   data-i18n="nav.templates.vert.main">Admins</a>
+                            </li>
+                            <li>
+                                <a class="menu-item" href="{{ route('dashboard.admins.create') }}"
+                                    data-i18n="nav.templates.horz.main">Create Admin</a>
+                            </li>
                         </ul>
                     </li>
                 @else
-                    <li class="nav-item"><a href="#"><i class="la la-television"></i><span class="menu-title"
+                    <li class="nav-item"><a href="#"><i class="la la-user-secret"></i><span class="menu-title"
                                 data-i18n="nav.templates.main">المسؤولين</span></a>
                         <ul class="menu-content">
-                            <li><a class="menu-item" href="{{ route('dashboard.admins.index') }}"
+                            <li class="{{ request()->routeIs('dashboard.admins.*') ? 'active' : '' }}">
+                                <a class="menu-item" href="{{ route('dashboard.admins.index') }}"
                                     data-i18n="nav.templates.vert.main">المسؤولين</a></li>
                             <li><a class="menu-item" href="{{ route('dashboard.admins.create') }}"
                                     data-i18n="nav.templates.horz.main">انشاء مسؤول</a></li>
@@ -46,23 +49,47 @@
 
             @can('roles')
                 @if ($currentLocale == 'en')
-                    <li class=" nav-item"><a href="#"><i class="la la-television"></i><span class="menu-title"
+                    <li class=" nav-item"><a href="#"><i class="la la-shield"></i><span class="menu-title"
                                 data-i18n="nav.templates.main">Authorization</span></a>
                         <ul class="menu-content">
-                            <li><a class="menu-item" href="{{ route('dashboard.roles.index') }}"
+                            <li class="{{ request()->routeIs('dashboard.roles.*') ? 'active' : '' }}">
+                                <a class="menu-item" href="{{ route('dashboard.roles.index') }}"
                                     data-i18n="nav.templates.vert.main">Roles</a></li>
                             <li><a class="menu-item" href="{{ route('dashboard.roles.create') }}"
                                     data-i18n="nav.templates.horz.main">Create Role</a></li>
                         </ul>
                     </li>
                 @else
-                    <li class=" nav-item"><a href="#"><i class="la la-television"></i><span class="menu-title"
+                    <li class=" nav-item"><a href="#"><i class="la la-shield"></i><span class="menu-title"
                                 data-i18n="nav.templates.main">الصلاحيات</span></a>
                         <ul class="menu-content">
-                            <li><a class="menu-item" href="{{ route('dashboard.roles.index') }}"
+                            <li class="{{ request()->routeIs('dashboard.roles.*') ? 'active' : '' }}">
+                                <a class="menu-item" href="{{ route('dashboard.roles.index') }}"
                                     data-i18n="nav.templates.vert.main">الادوار</a></li>
                             <li><a class="menu-item" href="{{ route('dashboard.roles.create') }}"
                                     data-i18n="nav.templates.horz.main">انشاء دور</a></li>
+                        </ul>
+                    </li>
+                @endif
+            @endcan
+
+            @can('shipping')
+                @if ($currentLocale == 'en')
+                    <li class=" nav-item"><a href="#"><i class="la la-globe"></i><span class="menu-title"
+                                data-i18n="nav.templates.main">Shipping</span></a>
+                        <ul class="menu-content">
+                            <li class="{{ request()->routeIs('dashboard.world.*') ? 'active' : '' }}">
+                                <a class="menu-item" href="{{ route('dashboard.world.countries') }}"
+                                    data-i18n="nav.templates.vert.main">countries</a></li>
+                        </ul>
+                    </li>
+                @else
+                    <li class=" nav-item"><a href="#"><i class="la la-globe"></i><span class="menu-title"
+                                data-i18n="nav.templates.main">الشحن</span></a>
+                        <ul class="menu-content">
+                            <li class="{{ request()->routeIs('dashboard.world.*') ? 'active' : '' }}">
+                                <a class="menu-item" href="{{ route('dashboard.world.countries') }}"
+                                    data-i18n="nav.templates.vert.main">الدول</a></li>
                         </ul>
                     </li>
                 @endif
