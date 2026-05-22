@@ -15,6 +15,8 @@ return new class extends Migration
             $table->id();
             $table->string('name');
             $table->foreignId('country_id')->constrained('countries')->cascadeOnDelete();
+            $table->boolean('is_active')->default(true);
+            $table->timestamps();
         });
     }
 

@@ -61,7 +61,7 @@
                                             <th scope="row">{{ $loop->iteration }}</th>
                                             <td>{{ $admin->name }} </td>
                                             <td>{{ $admin->email }}</td>
-                                            <td>{{ $admin->role->role }}</td>
+                                            <td>{{ $admin->role->role ?? 'N/A' }}</td>
                                             <td>{{ $admin->status }}</td>
                                             <td>{{ $admin->created_at->format('Y-m-d') }}</td>
                                             <td>

@@ -16,7 +16,7 @@ data-open="click" data-menu="vertical-menu-modern" data-col="2-columns">
 
 
   @yield('content')
-  
+
 
 
   <!-- footer -->
@@ -24,5 +24,6 @@ data-open="click" data-menu="vertical-menu-modern" data-col="2-columns">
 
   <!-- scripts -->
   @include('layouts.dashboard._scripts')
+  @yield('js')
 </body>
 </html>
