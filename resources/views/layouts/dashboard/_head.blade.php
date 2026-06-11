@@ -19,6 +19,7 @@
     <link rel="stylesheet" type="text/css" href="{{asset('assets/dashboard')}}/vendors/css/charts/chartist.css">
     <link rel="stylesheet" type="text/css" href="{{asset('assets/dashboard')}}/vendors/css/charts/chartist-plugin-tooltip.css">
     <link rel="stylesheet" type="text/css" href="{{asset('assets/dashboard')}}/fonts/simple-line-icons/style.css">
+    @stack('css')
 
     @if (Config::get('app.locale') == 'ar')
       <!-- BEGIN VENDOR CSS-->
@@ -35,6 +36,7 @@
     <link rel="stylesheet" type="text/css" href="{{asset('assets/dashboard')}}/css-rtl/pages/timeline.css">
     <link rel="stylesheet" type="text/css" href="{{asset('assets/dashboard')}}/css-rtl/pages/dashboard-ecommerce.css">
     <!-- END Page Level CSS-->
+    @stack('css')
     <!-- BEGIN Custom CSS-->
     <link rel="stylesheet" type="text/css" href="{{asset('assets/dashboard')}}/style-rtl.css">
     <!-- END Custom CSS-->

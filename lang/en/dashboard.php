@@ -2,7 +2,6 @@
 
 return [
     'dashboard' => 'Dashboard',
-    'roles' => 'Roles',
     'create_role' => 'Create Role',
     'edit_role' => 'Edit Role',
     'delete_role' => 'Delete Role',
@@ -19,7 +18,7 @@ return [
     'action' => 'Action',
     'actions' => 'Actions',
 
-    'success_msg' => 'Operation Done Successfuly',
+    'success_msg' => 'Operation Done Successfully',
     'error_msg' => 'Operation Failed',
     'add' => 'Add New',
     'created_at' => 'Created At',
@@ -74,23 +73,19 @@ return [
     'are_you_sure' => ' Are You Sure ?',
     'name_ar' => 'Name Arabic',
     'name_en' => 'Name English',
-    'image' => 'Image',
     'select_Parent' => 'Select Parent Category',
     'form_edit' => 'Edit Form',
     'category_edit' => 'Edit Category',
     'create_category' => 'Create Category',
     'logo' => 'Logo',
     'products_count' => 'Products Count',
-    'not_found' => 'Not Found',
 
     'admins' => 'Admins ',
-    'categories' => 'Categories ',
-    'brands' => 'Brands ',
     'products' => 'Products ',
     'orders' => 'Orders ',
     'settings' => 'Settings ',
     'shipping' => 'Shipping ',
-    'roles' => 'Roles&Permissions',
+    'roles' => 'Roles & Permissions',
     'role_ar' => 'Role Arabic',
     'role_en' => 'Role English',
 
@@ -102,4 +97,11 @@ return [
 
     'server_error' => 'Server Error',
     'try_again_later' => 'Something went wrong, please try again later',
+
+    'icon' => 'Icon',
+    'select_parent_category' => 'Select Parent Category',
+    'edit_category' => 'Edit Category',
+
+    'print' => 'Print',
+    'export_excel' => 'Export Excel',
 ];

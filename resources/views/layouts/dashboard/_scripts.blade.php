@@ -1,6 +1,6 @@
 <!-- BEGIN VENDOR JS-->
 <script src="{{asset('assets/dashboard')}}/vendors/js/vendors.min.js" type="text/javascript"></script>
-<!-- BEGIN VENDOR JS-->
+<!-- END VENDOR JS-->
 <!-- BEGIN PAGE VENDOR JS-->
 <script src="{{asset('assets/dashboard')}}/vendors/js/charts/chartist.min.js" type="text/javascript"></script>
 <script src="{{asset('assets/dashboard')}}/vendors/js/charts/chartist-plugin-tooltip.min.js"

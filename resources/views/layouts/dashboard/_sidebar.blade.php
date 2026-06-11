@@ -95,6 +95,50 @@
                 @endif
             @endcan
 
+            @can('categories')
+                @if ($currentLocale == 'en')
+                    <li class="nav-item"><a href="#"><i class="la la-folder"></i><span class="menu-title"
+                                data-i18n="nav.templates.main">Categories</span></a>
+                        <ul class="menu-content">
+                            <li class="{{ request()->routeIs('dashboard.categories.*') ? 'active' : '' }}">
+                                <a class="menu-item" href="{{ route('dashboard.categories.index') }}"
+                                    data-i18n="nav.templates.vert.main">Categories</a></li>
+                        </ul>
+                    </li>
+                @else
+                    <li class="nav-item"><a href="#"><i class="la la-folder"></i><span class="menu-title"
+                                data-i18n="nav.templates.main">الفئات</span></a>
+                        <ul class="menu-content">
+                            <li class="{{ request()->routeIs('dashboard.categories.*') ? 'active' : '' }}">
+                                <a class="menu-item" href="{{ route('dashboard.categories.index') }}"
+                                    data-i18n="nav.templates.vert.main">الفئات</a></li>
+                        </ul>
+                    </li>
+                @endif
+            @endcan
+
+            @can('brands')
+                @if ($currentLocale == 'en')
+                    <li class="nav-item"><a href="#"><i class="la la-tags"></i><span class="menu-title"
+                                data-i18n="nav.templates.main">Brands</span></a>
+                        <ul class="menu-content">
+                            <li class="{{ request()->routeIs('dashboard.brands.*') ? 'active' : '' }}">
+                                <a class="menu-item" href="{{ route('dashboard.brands.index') }}"
+                                    data-i18n="nav.templates.vert.main">Brands</a></li>
+                        </ul>
+                    </li>
+                @else
+                    <li class="nav-item"><a href="#"><i class="la la-tags"></i><span class="menu-title"
+                                data-i18n="nav.templates.main">العلامات التجارية</span></a>
+                        <ul class="menu-content">
+                            <li class="{{ request()->routeIs('dashboard.brands.*') ? 'active' : '' }}">
+                                <a class="menu-item" href="{{ route('dashboard.brands.index') }}"
+                                    data-i18n="nav.templates.vert.main">العلامات التجارية</a></li>
+                        </ul>
+                    </li>
+                @endif
+            @endcan
+
 
             <li class=" navigation-header">
                 <span data-i18n="nav.category.layouts">Layouts</span><i class="la la-ellipsis-h ft-minus"

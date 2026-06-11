@@ -24,6 +24,7 @@ data-open="click" data-menu="vertical-menu-modern" data-col="2-columns">
 
   <!-- scripts -->
   @include('layouts.dashboard._scripts')
+  @stack('js')
   @yield('js')
 </body>
 </html>

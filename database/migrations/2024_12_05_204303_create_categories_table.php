@@ -13,10 +13,11 @@ return new class extends Migration
     {
         Schema::create('categories', function (Blueprint $table) {
             $table->id();
-            $table->string('name')->unique();
+            $table->bigInteger('parent')->nullable();
+            $table->json('name')->unique();
             $table->string('slug')->unique();
             $table->boolean('status')->default(true);
-            $table->bigInteger('parent')->nullable();
+            $table->string('icon')->nullable();
             $table->timestamps();
         });
     }
