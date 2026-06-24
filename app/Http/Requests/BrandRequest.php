@@ -2,7 +2,10 @@
 
 namespace App\Http\Requests;
 
+use App\Models\Brand;
+use Illuminate\Contracts\Validation\ValidationRule;
 use Illuminate\Foundation\Http\FormRequest;
+use Illuminate\Support\Str;
 
 class BrandRequest extends FormRequest
 {
@@ -17,14 +20,15 @@ class BrandRequest extends FormRequest
     /**
      * Get the validation rules that apply to the request.
      *
-     * @return array<string, \Illuminate\Contracts\Validation\ValidationRule|array<mixed>|string>
+     * @return array<string, ValidationRule|array<mixed>|string>
      */
     public function rules(): array
     {
         return [
-            'name' => 'required|string|max:255',
+            'name' => ['required', 'array'],
+            'name.en' => ['required', 'string', 'unique:brands,name->en,' . ($this->brand ? $this->brand->id : 'null')],
+            'name.ar' => ['required', 'string'],
             'logo' => 'nullable|image|mimes:jpeg,png,jpg,gif,svg|max:2048',
-            'slug' => 'required|string|max:255|unique:brands,slug,' . $this->route('brand')->id,
             'status' => 'required|boolean',
         ];
     }

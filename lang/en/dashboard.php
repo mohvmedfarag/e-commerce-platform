@@ -68,6 +68,7 @@ return [
     'brands' => 'Brands',
     'category_create' => 'Create Category',
     'brand_create' => 'Create Brand',
+    'brand_update' => 'Update Brand',
     'table_yajra_paragraph' => 'A dynamic table that displays data from the database with features like search, sorting, column visibility toggle, and options to export to Excel, print, or copy data.',
 
     'are_you_sure' => ' Are You Sure ?',

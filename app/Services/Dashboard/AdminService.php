@@ -4,6 +4,7 @@ namespace App\Services\Dashboard;
 
 use App\Models\Admin;
 use App\Repositories\Dashboard\AdminRepository;
+use Illuminate\Support\Facades\Cache;
 
 class AdminService
 {
@@ -53,11 +54,13 @@ class AdminService
             abort(404);
         }
 
+        Cache::forget('adminsCount');
+
         return $this->adminRepository->destroy($admin);
     }
 
     public function changeStatus(Admin $admin, $status){
-        
+
         $admin = $this->getAdmin($admin);
 
         if(!$admin){

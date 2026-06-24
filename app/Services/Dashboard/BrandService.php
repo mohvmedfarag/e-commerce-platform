@@ -3,6 +3,7 @@
 namespace App\Services\Dashboard;
 
 use App\Repositories\Dashboard\BrandRepository;
+use Illuminate\Support\Facades\Cache;
 
 class BrandService
 {
@@ -37,7 +38,9 @@ class BrandService
 
     public function delete($id)
     {
-        return $this->brandRepository->delete($id);
+        $brand = $this->brandRepository->delete($id);
+        Cache::forget('brandsCount');
+        return $brand;
     }
 
     public function changeStatus($id)

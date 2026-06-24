@@ -87,7 +87,7 @@ class BrandController extends Controller
     {
         try {
             $this->brandService->delete($brand);
-
+            
             return redirect()->route('dashboard.brands.index')->with('success', __('dashboard.success_msg'));
 
         } catch (\Exception $e) {
@@ -101,11 +101,18 @@ class BrandController extends Controller
         try {
             $this->brandService->changeStatus($brand);
 
-            return redirect()->route('dashboard.brands.index')->with('success', __('dashboard.success_msg'));
+            return response()->json([
+                'status' => true,
+                'message' => 'Brand updated successfully',
+                'brand' => $brand,
+            ]);
 
         } catch (\Exception $e) {
 
-            return redirect()->back()->with('error', __('dashboard.error_msg'));
+            return response()->json([
+                'status' => false,
+                'message' => 'failed to update brand status',
+            ]);
         }
     }
 }

@@ -18,8 +18,6 @@
                                 <li class="breadcrumb-item"><a href="{{ route('dashboard.brands.index') }}">
                                         {{ __('dashboard.brands') }}</a>
                                 </li>
-
-
                             </ol>
                         </div>
                     </div>
@@ -48,21 +46,49 @@
                             <div class="card-content">
                                 <div class="card-body">
 
-                                    {{-- create brand modal --}}
-                                    <button type="button" class="btn btn-outline-success " data-toggle="modal"
-                                        data-target="#exampleModal">
-                                        {{ __('dashboard.brand_create') }}
-                                    </button>
+                                    @include('layouts.dashboard.includes.tostar-success')
+                                    @include('layouts.dashboard.includes.tostar-error')
+
+                                    <div class="row mb-3">
+
+                                        <div class="col-md-6">
+                                            <button type="button" class="btn btn-outline-success" data-toggle="modal"
+                                                data-target="#createBrandModal">
+                                                {{ __('dashboard.brand_create') }}
+                                            </button>
+                                        </div>
+
+                                        <div class="col-md-6">
+                                            <form action="{{ url()->current() }}" method="GET">
+                                                <div class="input-group">
+
+                                                    <input type="text" name="keyword" class="form-control"
+                                                        value="{{ request('keyword') }}"
+                                                        placeholder="{{ __('dashboard.search') }}">
+
+                                                    <div class="input-group-append">
+                                                        <button class="btn btn-primary" type="submit">
+                                                            {{ __('dashboard.search') }}
+                                                        </button>
+                                                    </div>
+
+                                                </div>
+                                            </form>
+                                        </div>
+
+                                    </div>
 
                                     {{-- modal --}}
                                     @include('dashboard.brands.create')
                                     {{-- end create brand modal --}}
 
                                     <div class="table-responsive">
-                                        <table id="brands-table" class="table table-striped table-bordered language-file">
+                                        <table id="brands-table"
+                                            class="table table-striped table-bordered text-center align-middle">
                                             <thead>
                                                 <tr>
                                                     <th>#</th>
+                                                    <th>{{ __('dashboard.logo') }}</th>
                                                     <th>{{ __('dashboard.name') }}</th>
                                                     <th>{{ __('dashboard.products_count') }}</th>
                                                     <th>{{ __('dashboard.status') }}</th>
@@ -80,14 +106,14 @@
                                                         <td>{{ $loop->iteration }}</td>
 
                                                         <td>
-                                                            <a href="{{ route('dashboard.brands.show', $brand->id) }}"
-                                                                class="text-decoration-none">
-                                                                {{ $brand->name }}
-                                                            </a>
-                                                            {{-- brand logo --}}
-                                                            <br>
                                                             <img src="{{ asset('storage/' . $brand->logo) }}"
-                                                                width="50">
+                                                                alt="{{ config('app.locale') == 'ar' ? $brand->name['ar'] : $brand->name['en'] }}"
+                                                                width="30" height="30" class="img-fluid">
+                                                        </td>
+
+                                                        <td>
+                                                            <a
+                                                                href="{{ route('dashboard.brands.edit', $brand->id) }}">{{ config('app.locale') == 'ar' ? $brand->name['ar'] : $brand->name['en'] }}</a>
                                                         </td>
 
                                                         <td>
@@ -146,3 +172,47 @@
         </script>
     @endif
 @endpush
+
+@section('js')
+    <script src="{{ asset('assets/dashboard') }}/vendors/js/forms/icheck/icheck.min.js" type="text/javascript"></script>
+    <script src="{{ asset('assets/dashboard') }}/vendors/js/forms/toggle/bootstrap-checkbox.min.js" type="text/javascript">
+    </script>
+    <script src="{{ asset('assets/dashboard') }}/js/scripts/tables/components/table-components.js" type="text/javascript">
+    </script>
+    <script>
+        $(document).on('change', '.change_status', function() {
+
+            var id = $(this).attr('brand-id');
+            var url = "{{ route('dashboard.brands.status', ':id') }}";
+            url = url.replace(':id', id);
+            $.ajax({
+                url: url,
+                type: 'POST',
+                data: {
+                    _token: "{{ csrf_token() }}"
+                },
+
+                success: function(response) {
+                    if (response.status == true) {
+
+                        $('.tostar_success').text(response.message);
+                        $('.tostar_success').show();
+
+                        // change status
+                        $('#status_' + response.brand.id).empty();
+                        $('#status_' + response.brand.id).text(response.brand.format_status);
+
+                    } else {
+                        $('#tostar_error').show();
+                        $('#tostar_error').text(response.message);
+                    }
+                    setTimeout(function() {
+                        $('.tostar_success').hide();
+                    }, 5000);
+
+                }
+
+            });
+        });
+    </script>
+@endsection

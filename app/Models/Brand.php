@@ -9,18 +9,18 @@ class Brand extends Model
     protected $fillable = [
         'name',
         'logo',
-        'slug',
         'status',
     ];
 
     protected $casts = [
+        'name' => 'array',
         'status' => 'boolean',
     ];
 
     protected $appends = [
         'format_status',
     ];
-    
+
     public function products()
     {
         return $this->hasMany(Product::class);

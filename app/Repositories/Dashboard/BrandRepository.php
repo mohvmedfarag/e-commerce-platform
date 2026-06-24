@@ -28,6 +28,7 @@ class BrandRepository
         if(isset($data['logo'])) {
             $data['logo'] = $data['logo']->store('brands', 'public');
         }
+
         return Brand::create($data);
     }
 

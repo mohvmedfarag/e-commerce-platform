@@ -3,10 +3,12 @@
 namespace App\Services\Dashboard;
 
 use App\Repositories\Dashboard\CategoryRepository;
+use Illuminate\Support\Facades\Cache;
 
 class CategoryService
 {
     private $categoryRepository;
+
     /**
      * Create a new class instance.
      */
@@ -42,7 +44,10 @@ class CategoryService
 
     public function delete($id)
     {
-        return $this->categoryRepository->delete($id);
+        $category = $this->categoryRepository->delete($id);
+        Cache::forget('categoriesCount');
+
+        return $category;
     }
 
     public function changeStatus($id)

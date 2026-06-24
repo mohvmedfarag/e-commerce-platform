@@ -20,12 +20,13 @@
             @can('admins')
                 @if ($currentLocale == 'en')
                     <li class="nav-item"><a href="#"><i class="la la-user-secret"></i><span class="menu-title"
-                                data-i18n="nav.templates.main">Admins</span></a>
+                                data-i18n="nav.templates.main">Admins <span class="badge bg-primary rounded-pill ms-1">
+                                    {{ $adminsCount }}
+                                </span></span></a>
                         <ul class="menu-content">
                             <li class="{{ request()->routeIs('dashboard.admins.*') ? 'active' : '' }}">
-                                <a class="menu-item"
-                                   href="{{ route('dashboard.admins.index') }}"
-                                   data-i18n="nav.templates.vert.main">Admins</a>
+                                <a class="menu-item" href="{{ route('dashboard.admins.index') }}"
+                                    data-i18n="nav.templates.vert.main">Admins</a>
                             </li>
                             <li>
                                 <a class="menu-item" href="{{ route('dashboard.admins.create') }}"
@@ -39,7 +40,8 @@
                         <ul class="menu-content">
                             <li class="{{ request()->routeIs('dashboard.admins.*') ? 'active' : '' }}">
                                 <a class="menu-item" href="{{ route('dashboard.admins.index') }}"
-                                    data-i18n="nav.templates.vert.main">المسؤولين</a></li>
+                                    data-i18n="nav.templates.vert.main">المسؤولين</a>
+                            </li>
                             <li><a class="menu-item" href="{{ route('dashboard.admins.create') }}"
                                     data-i18n="nav.templates.horz.main">انشاء مسؤول</a></li>
                         </ul>
@@ -54,7 +56,8 @@
                         <ul class="menu-content">
                             <li class="{{ request()->routeIs('dashboard.roles.*') ? 'active' : '' }}">
                                 <a class="menu-item" href="{{ route('dashboard.roles.index') }}"
-                                    data-i18n="nav.templates.vert.main">Roles</a></li>
+                                    data-i18n="nav.templates.vert.main">Roles</a>
+                            </li>
                             <li><a class="menu-item" href="{{ route('dashboard.roles.create') }}"
                                     data-i18n="nav.templates.horz.main">Create Role</a></li>
                         </ul>
@@ -65,7 +68,8 @@
                         <ul class="menu-content">
                             <li class="{{ request()->routeIs('dashboard.roles.*') ? 'active' : '' }}">
                                 <a class="menu-item" href="{{ route('dashboard.roles.index') }}"
-                                    data-i18n="nav.templates.vert.main">الادوار</a></li>
+                                    data-i18n="nav.templates.vert.main">الادوار</a>
+                            </li>
                             <li><a class="menu-item" href="{{ route('dashboard.roles.create') }}"
                                     data-i18n="nav.templates.horz.main">انشاء دور</a></li>
                         </ul>
@@ -80,7 +84,8 @@
                         <ul class="menu-content">
                             <li class="{{ request()->routeIs('dashboard.world.*') ? 'active' : '' }}">
                                 <a class="menu-item" href="{{ route('dashboard.world.countries') }}"
-                                    data-i18n="nav.templates.vert.main">countries</a></li>
+                                    data-i18n="nav.templates.vert.main">countries</a>
+                            </li>
                         </ul>
                     </li>
                 @else
@@ -89,7 +94,8 @@
                         <ul class="menu-content">
                             <li class="{{ request()->routeIs('dashboard.world.*') ? 'active' : '' }}">
                                 <a class="menu-item" href="{{ route('dashboard.world.countries') }}"
-                                    data-i18n="nav.templates.vert.main">الدول</a></li>
+                                    data-i18n="nav.templates.vert.main">الدول</a>
+                            </li>
                         </ul>
                     </li>
                 @endif
@@ -98,11 +104,14 @@
             @can('categories')
                 @if ($currentLocale == 'en')
                     <li class="nav-item"><a href="#"><i class="la la-folder"></i><span class="menu-title"
-                                data-i18n="nav.templates.main">Categories</span></a>
+                                data-i18n="nav.templates.main">Categories <span class="badge bg-primary rounded-pill ms-1">
+                                    {{ $categoriesCount }}
+                                </span></span></a>
                         <ul class="menu-content">
                             <li class="{{ request()->routeIs('dashboard.categories.*') ? 'active' : '' }}">
                                 <a class="menu-item" href="{{ route('dashboard.categories.index') }}"
-                                    data-i18n="nav.templates.vert.main">Categories</a></li>
+                                    data-i18n="nav.templates.vert.main">Categories</a>
+                            </li>
                         </ul>
                     </li>
                 @else
@@ -111,7 +120,8 @@
                         <ul class="menu-content">
                             <li class="{{ request()->routeIs('dashboard.categories.*') ? 'active' : '' }}">
                                 <a class="menu-item" href="{{ route('dashboard.categories.index') }}"
-                                    data-i18n="nav.templates.vert.main">الفئات</a></li>
+                                    data-i18n="nav.templates.vert.main">الفئات</a>
+                            </li>
                         </ul>
                     </li>
                 @endif
@@ -120,11 +130,14 @@
             @can('brands')
                 @if ($currentLocale == 'en')
                     <li class="nav-item"><a href="#"><i class="la la-tags"></i><span class="menu-title"
-                                data-i18n="nav.templates.main">Brands</span></a>
+                                data-i18n="nav.templates.main">Brands <span class="badge bg-primary rounded-pill ms-1">
+                                    {{ $brandsCount }}
+                                </span></span></a>
                         <ul class="menu-content">
                             <li class="{{ request()->routeIs('dashboard.brands.*') ? 'active' : '' }}">
                                 <a class="menu-item" href="{{ route('dashboard.brands.index') }}"
-                                    data-i18n="nav.templates.vert.main">Brands</a></li>
+                                    data-i18n="nav.templates.vert.main">Brands</a>
+                            </li>
                         </ul>
                     </li>
                 @else
@@ -133,7 +146,8 @@
                         <ul class="menu-content">
                             <li class="{{ request()->routeIs('dashboard.brands.*') ? 'active' : '' }}">
                                 <a class="menu-item" href="{{ route('dashboard.brands.index') }}"
-                                    data-i18n="nav.templates.vert.main">العلامات التجارية</a></li>
+                                    data-i18n="nav.templates.vert.main">العلامات التجارية</a>
+                            </li>
                         </ul>
                     </li>
                 @endif
@@ -167,11 +181,13 @@
                                     data-i18n="nav.page_layouts.3_columns.right_sidebar">Right sidebar</a>
                             </li>
                             <li><a class="menu-item" href="layout-content-right-sticky-sidebar.html"
-                                    data-i18n="nav.page_layouts.3_columns.right_sticky_sidebar">Right sticky sidebar</a>
+                                    data-i18n="nav.page_layouts.3_columns.right_sticky_sidebar">Right sticky
+                                    sidebar</a>
                             </li>
                         </ul>
                     </li>
-                    <li><a class="menu-item" href="#" data-i18n="nav.page_layouts.3_columns_detached.main">Content
+                    <li><a class="menu-item" href="#"
+                            data-i18n="nav.page_layouts.3_columns_detached.main">Content
                             Det. Sidebar</a>
                         <ul class="menu-content">
                             <li><a class="menu-item" href="layout-content-detached-left-sidebar.html"
@@ -1013,7 +1029,8 @@
                     <li><a class="menu-item" href="form-switch.html"
                             data-i18n="nav.form_elements.form_switch">Switch</a>
                     </li>
-                    <li><a class="menu-item" href="#" data-i18n="nav.form_elements.form_select.main">Select</a>
+                    <li><a class="menu-item" href="#"
+                            data-i18n="nav.form_elements.form_select.main">Select</a>
                         <ul class="menu-content">
                             <li><a class="menu-item" href="form-select2.html"
                                     data-i18n="nav.form_elements.form_select.form_select2">Select2</a>
@@ -1080,8 +1097,8 @@
                     </li>
                 </ul>
             </li>
-            <li class=" nav-item"><a href="form-repeater.html"><i class="la la-repeat"></i><span class="menu-title"
-                        data-i18n="nav.form_repeater.main">Form Repeater</span></a>
+            <li class=" nav-item"><a href="form-repeater.html"><i class="la la-repeat"></i><span
+                        class="menu-title" data-i18n="nav.form_repeater.main">Form Repeater</span></a>
             </li>
             <li class=" navigation-header">
                 <span data-i18n="nav.category.tables">Tables</span><i class="la la-ellipsis-h ft-minus"
