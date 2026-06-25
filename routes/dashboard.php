@@ -7,6 +7,7 @@ use App\Http\Controllers\Dashboard\BrandController;
 use App\Http\Controllers\Dashboard\WorldController;
 use App\Http\Controllers\Dashboard\WelcomeController;
 use App\Http\Controllers\Dashboard\CategoryController;
+use App\Http\Controllers\Dashboard\CouponController;
 use Mcamara\LaravelLocalization\Facades\LaravelLocalization;
 
 include __DIR__.'/admin_auth.php';
@@ -58,6 +59,10 @@ Route::group(
         // ############### Brands Routes #################
         Route::resource('brands', BrandController::class);
         Route::post('brands/{brand}/change-status', [BrandController::class, 'changeStatus'])->name('brands.status');
+
+        // ############### Coupons Routes #################
+        Route::resource('coupons', CouponController::class);
+        Route::post('coupons/{coupon}/change-status', [CouponController::class, 'changeStatus'])->name('coupons.status');
 
     }
 );

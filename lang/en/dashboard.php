@@ -105,4 +105,16 @@ return [
 
     'print' => 'Print',
     'export_excel' => 'Export Excel',
+
+    'coupons' => 'Coupons',
+    'coupon' => 'Coupon',
+    'create_coupon' => 'Create Coupon',
+    'update_coupon' => 'Update Coupon',
+    'coupon_code' => 'Code',
+    'discount_percentage' => 'Percentage',
+    'start_date' => 'Start Date',
+    'end_date' => 'End Date',
+    'limit' => 'Limit',
+    'time_used' => 'Used',
+    'time_remaining' => 'Remaining',
 ];

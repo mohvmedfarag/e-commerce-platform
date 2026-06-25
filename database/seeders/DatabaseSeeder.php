@@ -19,6 +19,7 @@ class DatabaseSeeder extends Seeder
             CountrySeeder::class,
             GovernorateSeeder::class,
             CitySeeder::class,
+            CouponSeeder::class,
         ]);
     }
 }

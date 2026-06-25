@@ -101,4 +101,16 @@ return [
 
     'print' => 'طباعة',
     'export_excel' => 'استخراج اكسيل',
+
+    'coupons' => 'كوبونات',
+    'coupon' => 'كوبون',
+    'create_coupon' => 'انشاء كوبون',
+    'update_coupon' => 'تعديل الكوبون',
+    'coupon_code' => 'كود الكوبون',
+    'discount_percentage' => 'نسبة الخصم',
+    'start_date' => 'تاريخ البدء',
+    'end_date' => 'تاريخ الانتهاء',
+    'limit' => 'الحد',
+    'time_used' => 'مرات الاستخدام',
+    'time_remaining' => 'المتبقي',
 ];
