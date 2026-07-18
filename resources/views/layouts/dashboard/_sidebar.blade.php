@@ -178,6 +178,30 @@
                 @endif
             @endcan
 
+            @can('faqs')
+                @if ($currentLocale == 'en')
+                    <li class="nav-item"><a href="#"><i class="la la-question-circle"></i><span class="menu-title"
+                                data-i18n="nav.templates.main">Faqs</span></a>
+                        <ul class="menu-content">
+                            <li class="{{ request()->routeIs('dashboard.faqs.*') ? 'active' : '' }}">
+                                <a class="menu-item" href="{{ route('dashboard.faqs.index') }}"
+                                    data-i18n="nav.templates.vert.main">faqs</a>
+                            </li>
+                        </ul>
+                    </li>
+                @else
+                    <li class="nav-item"><a href="#"><i class="la la-question-circle"></i><span class="menu-title"
+                                data-i18n="nav.templates.main">الأسئلة الشائعة</span></a>
+                        <ul class="menu-content">
+                            <li class="{{ request()->routeIs('dashboard.faqs.*') ? 'active' : '' }}">
+                                <a class="menu-item" href="{{ route('dashboard.faqs.index') }}"
+                                    data-i18n="nav.templates.vert.main">الأسئلة الشائعة</a>
+                            </li>
+                        </ul>
+                    </li>
+                @endif
+            @endcan
+
 
 
 

@@ -117,4 +117,13 @@ return [
     'limit' => 'Limit',
     'time_used' => 'Used',
     'time_remaining' => 'Remaining',
+
+    'faq' => 'Faq',
+    'create_faq' => 'Create Faq',
+    'update_faq' => 'Update Faq',
+
+    'question_ar' => 'Question Arabic',
+    'question_en' => 'Question English',
+    'answer_ar' => 'Answer Arabic',
+    'answer_en' => 'Answer English',
 ];

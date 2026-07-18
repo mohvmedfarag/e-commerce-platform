@@ -270,9 +270,7 @@
 
                         $('#exampleModal').modal('hide');
 
-                        $('.tostar_success')
-                            .text(response.message)
-                            .show();
+                        $('.tostar_success').text(response.message).show();
 
                         form.trigger('reset');
 

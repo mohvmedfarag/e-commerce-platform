@@ -1,13 +1,14 @@
 <?php
 
-use Illuminate\Support\Facades\Route;
-use App\Http\Controllers\Dashboard\RoleController;
 use App\Http\Controllers\Dashboard\AdminController;
 use App\Http\Controllers\Dashboard\BrandController;
-use App\Http\Controllers\Dashboard\WorldController;
-use App\Http\Controllers\Dashboard\WelcomeController;
 use App\Http\Controllers\Dashboard\CategoryController;
 use App\Http\Controllers\Dashboard\CouponController;
+use App\Http\Controllers\Dashboard\FaqController;
+use App\Http\Controllers\Dashboard\RoleController;
+use App\Http\Controllers\Dashboard\WelcomeController;
+use App\Http\Controllers\Dashboard\WorldController;
+use Illuminate\Support\Facades\Route;
 use Mcamara\LaravelLocalization\Facades\LaravelLocalization;
 
 include __DIR__.'/admin_auth.php';
@@ -64,6 +65,9 @@ Route::group(
         Route::resource('coupons', CouponController::class);
         Route::post('coupons/{coupon}/change-status', [CouponController::class, 'changeStatus'])->name('coupons.status');
 
+        // ############### Coupons Routes #################
+        Route::resource('faqs', FaqController::class);
+        Route::post('faqs/{faq}/change-status', [FaqController::class, 'changeStatus'])->name('faqs.status');
     }
 );
 
