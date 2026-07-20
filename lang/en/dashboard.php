@@ -126,4 +126,17 @@ return [
     'question_en' => 'Question English',
     'answer_ar' => 'Answer Arabic',
     'answer_en' => 'Answer English',
+
+    'site_name_ar' => 'Site Name Arabic',
+    'site_name_en' => 'Site Name English',
+    'site_desc_ar' => 'Site Description Arabic',
+    'site_desc_en' => 'Site Description English',
+    'site_address_ar' => 'Site Address Arabic',
+    'site_address_en' => 'Site Address English',
+    'meta_desc_ar' => 'Meta Description Arabic',
+    'meta_desc_en' => 'Meta Description English',
+    'site_copyright_ar' => 'Site Copyright Arabic',
+    'site_copyright_en' => 'Site Copyright English',
+    'promotion_video_url' => 'Promotion Video URL',
+    'support_email' => 'Support Email',
 ];

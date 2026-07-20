@@ -202,6 +202,30 @@
                 @endif
             @endcan
 
+            @can('settings')
+                @if ($currentLocale == 'en')
+                    <li class="nav-item"><a href="#"><i class="la la-question-circle"></i><span class="menu-title"
+                                data-i18n="nav.templates.main">Settings</span></a>
+                        <ul class="menu-content">
+                            <li class="{{ request()->routeIs('dashboard.settings.*') ? 'active' : '' }}">
+                                <a class="menu-item" href="{{ route('dashboard.settings.edit') }}"
+                                    data-i18n="nav.templates.vert.main">settings</a>
+                            </li>
+                        </ul>
+                    </li>
+                @else
+                    <li class="nav-item"><a href="#"><i class="la la-question-circle"></i><span class="menu-title"
+                                data-i18n="nav.templates.main">الإعدادات</span></a>
+                        <ul class="menu-content">
+                            <li class="{{ request()->routeIs('dashboard.settings.*') ? 'active' : '' }}">
+                                <a class="menu-item" href="{{ route('dashboard.settings.edit') }}"
+                                    data-i18n="nav.templates.vert.main">الإعدادات</a>
+                            </li>
+                        </ul>
+                    </li>
+                @endif
+            @endcan
+
 
 
 

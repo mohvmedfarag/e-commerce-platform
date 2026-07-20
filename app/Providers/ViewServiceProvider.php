@@ -5,6 +5,7 @@ namespace App\Providers;
 use App\Models\Admin;
 use App\Models\Brand;
 use App\Models\Category;
+use App\Models\Setting;
 use Illuminate\Support\Facades\Cache;
 use Illuminate\Support\ServiceProvider;
 
@@ -48,5 +49,63 @@ class ViewServiceProvider extends ServiceProvider
                 'adminsCount' => Cache::get('adminsCount'),
             ]);
         });
+
+        $setting = $this->firstOrCreateSetting();
+
+        view()->share([
+            'setting' => $setting,
+        ]);
+    }
+
+    public function firstOrCreateSetting()
+    {
+        $getSetting = Setting::firstOr(function () {
+            return Setting::create(
+                [
+                    'site_name' => [
+                        'en' => 'E-Commerce',
+                        'ar' => 'متجر إلكتروني',
+                    ],
+
+                    'site_desc' => [
+                        'en' => 'E-Commerce website',
+                        'ar' => 'موقع متجر إلكتروني',
+                    ],
+
+                    'site_address' => [
+                        'en' => 'Cairo, Egypt',
+                        'ar' => 'القاهرة، مصر',
+                    ],
+
+                    'meta_desc' => [
+                        'en' => 'Best online shopping website.',
+                        'ar' => 'أفضل موقع للتسوق عبر الإنترنت.',
+                    ],
+
+                    'site_copyright' => [
+                        'en' => '© 2026 All Rights Reserved.',
+                        'ar' => '© 2026 جميع الحقوق محفوظة.',
+                    ],
+
+                    'site_phone' => '+20 100 000 0000',
+                    'site_email' => 'info@example.com',
+                    'email_support' => 'support@example.com',
+
+                    'facebook' => 'https://facebook.com/example',
+                    'instagram' => 'https://instagram.com/example',
+                    'youtube' => 'https://youtube.com/@example',
+                    'github' => 'https://github.com/example',
+                    'linkedin' => 'https://linkedin.com/company/example',
+
+                    // ضع أسماء الملفات الموجودة داخل uploads/settings
+                    'logo' => 'logo.png',
+                    'favicon' => 'favicon.ico',
+
+                    'promotion_video_url' => 'https://www.youtube.com/watch?v=xxxxxxxxxxx',
+                ]
+            );
+        });
+
+        return $getSetting;
     }
 }

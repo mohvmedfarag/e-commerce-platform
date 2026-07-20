@@ -6,6 +6,7 @@ use App\Http\Controllers\Dashboard\CategoryController;
 use App\Http\Controllers\Dashboard\CouponController;
 use App\Http\Controllers\Dashboard\FaqController;
 use App\Http\Controllers\Dashboard\RoleController;
+use App\Http\Controllers\Dashboard\SettingController;
 use App\Http\Controllers\Dashboard\WelcomeController;
 use App\Http\Controllers\Dashboard\WorldController;
 use Illuminate\Support\Facades\Route;
@@ -68,6 +69,10 @@ Route::group(
         // ############### Coupons Routes #################
         Route::resource('faqs', FaqController::class);
         Route::post('faqs/{faq}/change-status', [FaqController::class, 'changeStatus'])->name('faqs.status');
+
+        // ############### Settings Routes #################
+        Route::get('settings', [SettingController::class, 'edit'])->name('settings.edit');
+        Route::put('settings', [SettingController::class, 'update'])->name('settings.update');
     }
 );
 
