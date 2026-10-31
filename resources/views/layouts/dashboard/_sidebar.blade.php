@@ -129,10 +129,10 @@
 
             @can('brands')
                 @if ($currentLocale == 'en')
-                    <li class="nav-item"><a href="#"><i class="la la-tags"></i><span class="menu-title"
+                    <li class="nav-item"><a href="#"><i class="la la-tags"></i><sp class="menu-title"
                                 data-i18n="nav.templates.main">Brands <span class="badge bg-primary rounded-pill ms-1">
                                     {{ $brandsCount }}
-                                </span></span></a>
+                                </span></a>
                         <ul class="menu-content">
                             <li class="{{ request()->routeIs('dashboard.brands.*') ? 'active' : '' }}">
                                 <a class="menu-item" href="{{ route('dashboard.brands.index') }}"
@@ -226,11 +226,98 @@
                 @endif
             @endcan
 
+            @canany(['attributes', 'products', 'brands', 'categories'])
+                <li class="nav-item">
+                    <a href="#">
+                        <i class="la la-cubes"></i>
+                        <span class="menu-title">
+                            {{ app()->getLocale() == 'ar' ? 'المنتجات' : 'Products' }}
+                        </span>
+                    </a>
+
+                    <ul class="menu-content">
+
+                        @can('attributes')
+                            <li class="{{ request()->routeIs('dashboard.attributes.*') ? 'active' : '' }}">
+                                <a class="menu-item" href="{{ route('dashboard.attributes.index') }}">
+                                    {{ app()->getLocale() == 'ar' ? 'الخصائص' : 'Attributes' }}
+                                </a>
+                            </li>
+                        @endcan
+
+                        @can('products')
+                            <li class="{{ request()->routeIs('dashboard.products.*') ? 'active' : '' }}">
+                                <a class="menu-item" href="{{ route('dashboard.products.index') }}">
+                                    {{ app()->getLocale() == 'ar' ? 'المنتجات' : 'Products' }}
+                                </a>
+                            </li>
+
+                            <li class="{{ request()->routeIs('dashboard.products.*') ? 'active' : '' }}">
+                                <a class="menu-item" href="{{ route('dashboard.products.create') }}">
+                                    {{ app()->getLocale() == 'ar' ? 'إضافة منتج' : 'Create Product' }}
+                                </a>
+                            </li>
+                        @endcan
+                    </ul>
+                </li>
+            @endcanany
 
 
+            @can('users')
+                @if ($currentLocale == 'en')
+                    <li class="nav-item"><a href="#"><i class="la la-question-circle"></i><span class="menu-title"
+                                data-i18n="nav.templates.main">Users <span class="badge bg-primary rounded-pill ms-1">
+                                    {{ $usersCount }}
+                                </span></span></a>
+                        <ul class="menu-content">
+                            <li class="{{ request()->routeIs('dashboard.users.*') ? 'active' : '' }}">
+                                <a class="menu-item" href="{{ route('dashboard.users.index') }}"
+                                    data-i18n="nav.templates.vert.main">Users</a>
+                            </li>
+                        </ul>
+                    </li>
+                @else
+                    <li class="nav-item"><a href="#"><i class="la la-question-circle"></i><span class="menu-title"
+                                data-i18n="nav.templates.main">المستخدمين <span class="badge bg-primary rounded-pill ms-1">
+                                    {{ $usersCount }}
+                                </span></span></a>
+                        <ul class="menu-content">
+                            <li class="{{ request()->routeIs('dashboard.users.*') ? 'active' : '' }}">
+                                <a class="menu-item" href="{{ route('dashboard.users.index') }}"
+                                    data-i18n="nav.templates.vert.main">المستخدمين</a>
+                            </li>
+                        </ul>
+                    </li>
+                @endif
+            @endcan
 
-
-
+            @can('contacts')
+                @if ($currentLocale == 'en')
+                    <li class="nav-item"><a href="#"><i class="la la-question-circle"></i><span class="menu-title"
+                                data-i18n="nav.templates.main">Contacts <span class="badge bg-primary rounded-pill ms-1">
+                                    {{ $contactsCount }}
+                                </span></span></a>
+                        <ul class="menu-content">
+                            <li class="{{ request()->routeIs('dashboard.contacts.*') ? 'active' : '' }}">
+                                <a class="menu-item" href="{{ route('dashboard.contacts.index') }}"
+                                    data-i18n="nav.templates.vert.main">Contacts</a>
+                            </li>
+                        </ul>
+                    </li>
+                @else
+                    <li class="nav-item"><a href="#"><i class="la la-question-circle"></i><span class="menu-title"
+                                data-i18n="nav.templates.main">تواصل معنا <span class="badge bg-primary rounded-pill ms-1">
+                                    {{ $contactsCount }}
+                                </span></span></a>
+                        <ul class="menu-content">
+                            <li class="{{ request()->routeIs('dashboard.contacts.*') ? 'active' : '' }}">
+                                <a class="menu-item" href="{{ route('dashboard.contacts.index') }}"
+                                    data-i18n="nav.templates.vert.main">تواصل معنا</a>
+                            </li>
+                        </ul>
+                    </li>
+                @endif
+            @endcan
 
 
 
@@ -760,19 +847,6 @@
                     </li>
                 </ul>
             </li>
-            <li class=" nav-item"><a href="#"><i class="la la-user"></i><span class="menu-title"
-                        data-i18n="nav.users.main">Users</span></a>
-                <ul class="menu-content">
-                    <li><a class="menu-item" href="user-profile.html" data-i18n="nav.users.user_profile">Users
-                            Profile</a>
-                    </li>
-                    <li><a class="menu-item" href="user-cards.html" data-i18n="nav.users.user_cards">Users Cards</a>
-                    </li>
-                    <li><a class="menu-item" href="users-contacts.html" data-i18n="nav.users.users_contacts">Users
-                            List</a>
-                    </li>
-                </ul>
-            </li>
             <li class=" nav-item"><a href="#"><i class="la la-image"></i><span class="menu-title"
                         data-i18n="nav.gallery_pages.main">Gallery</span></a>
                 <ul class="menu-content">
@@ -1114,7 +1188,8 @@
             <li class=" nav-item"><a href="#"><i class="la la-terminal"></i><span class="menu-title"
                         data-i18n="nav.form_elements.main">Form Elements</span></a>
                 <ul class="menu-content">
-                    <li><a class="menu-item" href="form-inputs.html" data-i18n="nav.form_elements.form_inputs">Form
+                    <li><a class="menu-item" href="form-inputs.html"
+                            data-i18n="nav.form_elements.form_inputs">Form
                             Inputs</a>
                     </li>
                     <li><a class="menu-item" href="form-input-groups.html"

@@ -13,7 +13,6 @@ return [
     'dashboard' => 'Manage Dashboard',
     'profile' => 'Manage Profile',
     'home' => 'Manage Home',
-    'contact' => 'Manage Contact',
     'about' => 'Manage About',
     'blog' => 'Manage Blog',
     'newsLetters' => 'Manage News Letters',
@@ -23,8 +22,9 @@ return [
     'faqs' => 'Manage Faqs',
     'comments' => 'Manage Comments',
     'socials' => 'Manage Socials',
-    'settings' => 'Manage Settings',
     'menus' => 'Manage Menus',
     'admins' => 'Manage Admins',
-    'shipping' => 'Manage Shipping'
+    'shipping' => 'Manage Shipping',
+    'attributes' => 'Manage Attributes',
+    'contacts' => 'Manage Contacts',
 ];

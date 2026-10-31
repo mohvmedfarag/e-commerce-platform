@@ -1,12 +1,16 @@
 <?php
 
 use App\Http\Controllers\Dashboard\AdminController;
+use App\Http\Controllers\Dashboard\AttributeController;
 use App\Http\Controllers\Dashboard\BrandController;
 use App\Http\Controllers\Dashboard\CategoryController;
+use App\Http\Controllers\Dashboard\ContactController;
 use App\Http\Controllers\Dashboard\CouponController;
 use App\Http\Controllers\Dashboard\FaqController;
+use App\Http\Controllers\Dashboard\ProductController;
 use App\Http\Controllers\Dashboard\RoleController;
 use App\Http\Controllers\Dashboard\SettingController;
+use App\Http\Controllers\Dashboard\UserController;
 use App\Http\Controllers\Dashboard\WelcomeController;
 use App\Http\Controllers\Dashboard\WorldController;
 use Illuminate\Support\Facades\Route;
@@ -31,6 +35,14 @@ Route::group(
         //############### Admin Routes #################
         Route::resource('admins', AdminController::class);
         Route::post('admins/{admin}/change-status', [AdminController::class, 'changeStatus'])->name('admins.status');
+
+        //############### Users Routes #################
+        Route::resource('users', UserController::class)->only(['index', 'create', 'store', 'show', 'destroy']);
+        Route::post('users/{user}/change-status', [UserController::class, 'changeStatus'])->name('users.status');
+
+        //############### Contacts Routes #################
+        Route::get('contacts', [ContactController::class, 'index'])->name('contacts.index');
+        Route::post('contacts/{contact}/change-status', [ContactController::class, 'changeStatus'])->name('contacts.status');
 
         //############### World Routes #################
         Route::group(['prefix' => 'world', 'as' => 'world.'], function () {
@@ -73,6 +85,24 @@ Route::group(
         // ############### Settings Routes #################
         Route::get('settings', [SettingController::class, 'edit'])->name('settings.edit');
         Route::put('settings', [SettingController::class, 'update'])->name('settings.update');
+
+        // ############### Attributes Routes #################
+        Route::resource('attributes', AttributeController::class);
+
+        // ############### Products Routes #################
+        Route::resource('products', ProductController::class);
+        Route::post('products/{product}/change-status', [ProductController::class, 'changeStatus'])
+            ->name('products.status');
+
+        Route::livewire(
+            'products/create/simple',
+            'dashboard.products.create-simple-product'
+        )->name('products.create.simple');
+
+        Route::livewire(
+            'products/create/variant',
+            'dashboard.products.create-variant-product'
+        )->name('products.create.variant');
     }
 );
 

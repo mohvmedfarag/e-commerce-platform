@@ -24,7 +24,10 @@ class Category extends Model
         'status' => 'boolean',
     ];
 
-    protected $appends = ['format_status'];
+    protected $appends = [
+        'format_status',
+        'translated_name',
+    ];
 
     // relations
 
@@ -51,5 +54,11 @@ class Category extends Model
     public function getFormatStatusAttribute()
     {
         return $this->status ? __('dashboard.active') : __('dashboard.inactive');
+    }
+
+    public function getTranslatedNameAttribute(): string
+    {
+        $locale = app()->getLocale();
+        return $this->name[$locale] ?? $this->name['en'] ?? $this->name ?? '';
     }
 }

@@ -5,7 +5,9 @@ namespace App\Providers;
 use App\Models\Admin;
 use App\Models\Brand;
 use App\Models\Category;
+use App\Models\Contact;
 use App\Models\Setting;
+use App\Models\User;
 use Illuminate\Support\Facades\Cache;
 use Illuminate\Support\ServiceProvider;
 
@@ -43,10 +45,24 @@ class ViewServiceProvider extends ServiceProvider
                 });
             }
 
+            if (! Cache::has('usersCount')) {
+                Cache::remember('usersCount', now()->addMinutes(60), function () {
+                    return User::count();
+                });
+            }
+
+            if (! Cache::has('contactsCount')) {
+                Cache::remember('contactsCount', now()->addMinutes(60), function () {
+                    return Contact::where('is_read', false)->count();
+                });
+            }
+
             view()->share([
                 'categoriesCount' => Cache::get('categoriesCount'),
                 'brandsCount' => Cache::get('brandsCount'),
                 'adminsCount' => Cache::get('adminsCount'),
+                'usersCount'  => Cache::get('usersCount'),
+                'contactsCount' => Cache::get('contactsCount'),
             ]);
         });
 
